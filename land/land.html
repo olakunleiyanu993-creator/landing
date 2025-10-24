@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Landing Page</title>
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  color: #222;
+  background-color: blue;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background: skyblue;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  z-index: 10;
+}
+
+.navbar .logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #0A74DA;
+}
+
+.navbar nav a {
+  margin: 0 15px;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #0A74DA;
+}
+
+.cta-btn {
+  background-color: #0A74DA;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #fff;
+  color: #0A74DA;
+  box-shadow: 0 0 10px rgba(10, 116, 218, 0.3);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2)), 
+              url('../images/hero-bg.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding-top: 60px;
+}
+
+.hero-content {
+  max-width: 800px;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #f0f0f0;
+}
+
+/* ===== SEARCH BOX ===== */
+.search-box {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 50px;
+  display: flex;
+  gap: 10px;
+  padding: 10px 15px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-box input,
+.search-box select {
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+  border-color: #0A74DA;
+  box-shadow: 0 0 8px rgba(10, 116, 218, 0.4);
+}
+
+.search-btn {
+  background-color: #0A74DA;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background-color: #fff;
+  color: #0A74DA;
+  box-shadow: 0 4px 20px rgba(10, 116, 218, 0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .navbar {
+    padding: 10px 25px;
+  }
+  nav{
+     display: none;
+  }
+  .search-box {
+    flex-direction: column;
+    border-radius: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="logo">🏠 PrimeHomes</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Properties</a>
+      <a href="#">Agents</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="cta-btn">List Your Property</button>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Dream Home</h1>
+      <p>Discover premium properties with comfort and elegance designed for you.</p>
+
+      <div class="search-box">
+        <input type="text" placeholder="Location" />
+        <select>
+          <option>Property Type</option>
+          <option>Apartment</option>
+          <option>Villa</option>
+          <option>Duplex</option>
+        </select>
+        <select>
+          <option>Price Range</option>
+          <option>$500 - $1,000</option>
+          <option>$1,000 - $5,000</option>
+          <option>$5,000+</option>
+        </select>
+        <button class="search-btn">Search Now</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Simple hero fade-in effect
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector(".hero-content");
+  hero.style.opacity = "0";
+  setTimeout(() => {
+    hero.style.transition = "opacity 1.5s ease";
+    hero.style.opacity = "1";
+  }, 300);
+});
+  </script>
+</body>
+</html>
